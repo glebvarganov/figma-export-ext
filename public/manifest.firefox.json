@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Figma Export Saver",
+  "version": "1.0.0",
+  "description": "Adds Save as SVG and Save as PNG actions to Figma context menus.",
+  "permissions": ["downloads", "clipboardRead", "storage"],
+  "host_permissions": ["https://www.figma.com/*"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "scripts": ["assets/background.js"]
+  },
+  "action": {
+    "default_title": "Figma Export Saver",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.figma.com/*"],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "figma-export-saver@local.dev",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

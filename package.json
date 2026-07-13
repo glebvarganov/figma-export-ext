@@ -1,0 +1,21 @@
+{
+  "name": "figma-export-saver",
+  "version": "1.0.0",
+  "description": "Browser extension that adds Save as SVG and Save as PNG actions to native Figma context menus.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/clean-build.mjs chrome",
+    "build:debug": "DEBUG_TOOLS=true npm run build",
+    "build:firefox": "tsc --noEmit && BROWSER_TARGET=firefox vite build && node scripts/build-firefox.mjs && node scripts/clean-build.mjs firefox",
+    "build:firefox:debug": "DEBUG_TOOLS=true npm run build:firefox",
+    "build:all": "npm run build && npm run build:firefox"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.29",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.4"
+  }
+}
